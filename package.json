@@ -1,0 +1,14 @@
+{
+  "name": "redline-lab",
+  "version": "1.0.0",
+  "description": "Redline lab app with a deliberate IDOR bug and a fixed mode, for the NU Launch Labs team 13 prototype",
+  "main": "src/server.js",
+  "private": true,
+  "scripts": {
+    "start": "LAB_MODE=vulnerable node src/server.js",
+    "start:fixed": "LAB_MODE=fixed node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
