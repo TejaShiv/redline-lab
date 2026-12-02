@@ -8,6 +8,7 @@ const PORT = Number(process.env.PORT) || 8000;
 const HOST = process.env.HOST || '127.0.0.1';
 const MODE = process.env.LAB_MODE || 'vulnerable';
 const ADMIN_KEY = process.env.LAB_ADMIN_KEY || 'redline-local-admin';
+const CORS_ORIGIN = process.env.CORS_ORIGIN || '*';
 const VALID_MODES = ['vulnerable', 'fixed'];
 
 if (VALID_MODES.includes(MODE) === false) {
@@ -48,6 +49,16 @@ app.use((req, res, next) => {
       if (err) console.error('Log write failed', err.message);
     });
   });
+  next();
+});
+
+app.use((req, res, next) => {
+  res.set('Access-Control-Allow-Origin', CORS_ORIGIN);
+  res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Lab-Admin');
+  res.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(204);
+  }
   next();
 });
 
